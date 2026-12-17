@@ -2,27 +2,27 @@
 
 ## Current state
 
-PyPI already hosts `parhelyx-mcp` 0.1.0 (owner `parhelyx`, uploaded 2026-11-25). This repository prepares 0.1.1. Do not overwrite or try to republish 0.1.0.
+PyPI hosts `parhelyx-mcp` 0.1.1, published 2026-12-17 through the limited GitHub Trusted Publisher. Release commit: `d90d26ac539b72a0c338af65d9bc825d20a1c111`. See PUBLICATION_0.1.1.json and distribution-sha256.txt. Do not republish an existing version; use a new version for future changes.
 
 This directory is an independent, allowlisted export from WEB-to-LLM/connectors, not a copy of the backend repository/history. The source checkout was dirty; its existing n8n safety improvements were preserved. Do not push the backend repository to make these connectors public.
 
 ## Public repository
 
-Public repository: https://github.com/country-max/parhelyx-connectors. All files here are intended for public distribution except ignored local environments and build outputs. Review `git ls-files` and the built archives before publication. Add the final repository, issues and documentation URLs to `mcp-server/pyproject.toml` once they exist.
+Public repository: https://github.com/country-max/parhelyx-connectors. All files here are intended for public distribution except ignored local environments and build outputs. Review `git ls-files` and the built archives before publication. The package metadata already links to the repository, issues and MCP documentation.
 
-Create the remote only after reviewing the prepared files. Set origin to that new repository, push main, and enable CI. Do not reuse the private backend origin. A local Git repository is prepared; no remote is configured automatically.
+The public origin is configured and CI is enabled. Keep the backend repository/history separate.
 
 ## Build and validate
 
 Run the README commands. Inspect `dist/` and `SHA256SUMS.txt`. Install the wheel into a separate environment and run the subprocess protocol test from outside the source tree. Build the sdist too. Review docs/VALIDATION.md for actual evidence and outstanding acceptance.
 
-## PyPI publishing
+## Future PyPI releases
 
-Configure a Trusted Publisher on the existing PyPI project `parhelyx-mcp`: actual GitHub owner/repository, workflow `publish-pypi.yml`, environment `pypi`. Restrict that environment to the release branch and require a reviewer. No API token needs to be pasted into chat or committed.
+The existing Trusted Publisher is limited to `country-max/parhelyx-connectors`, workflow `publish-pypi.yml`, environment `pypi`. That GitHub environment allows only branch `main` and requires a reviewer. Preserve these limits for future releases. No API token needs to be pasted into chat or committed.
 
-The workflow is manual-only (`workflow_dispatch`), accepts a version, verifies it matches package metadata, runs tests, builds and checks distributions, then uses OIDC to publish. An ordinary push or PR does not upload to PyPI. First run CI on the exact commit to release, then manually dispatch with `0.1.1`. Review the environment deployment before approving it. This will build fresh artifacts; compare with the reviewed source and retain resulting hashes/attestations.
+The workflow is manual-only (`workflow_dispatch`), accepts a version, verifies it matches package metadata, runs tests, builds and checks distributions, then uses OIDC to publish. An ordinary push or PR does not upload to PyPI. First run CI on the exact commit to release, then manually dispatch with the new version. Review the environment deployment before approving it. This will build fresh artifacts; compare with the reviewed source and retain resulting hashes/attestations.
 
-After publication, verify the PyPI owner, version and hashes; install `parhelyx-mcp==0.1.1` from PyPI in a fresh environment and test client initialization and both tools. Then update the quick-start docs and create the matching release/tag.
+After publication, verify the PyPI owner, version and hashes; install the exact new version from PyPI in a fresh environment and test client initialization and both tools. Then update the quick-start docs and create the matching release/tag.
 
 ## n8n template
 

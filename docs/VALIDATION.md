@@ -1,36 +1,38 @@
 # Validation - 2026-12-17
 
-## Scope and provenance
+## Published release
 
-Independent public-source preparation from WEB-to-LLM/connectors. Source repository HEAD: `f8804a78779092f656e3b89b912b29c3eebf8af7`; source worktree had uncommitted changes. The n8n template was copied from the working tree, preserving its existing private-chat, explicit-URL and redirect/timeout changes. The source checkout was not modified.
+- PyPI: https://pypi.org/project/parhelyx-mcp/0.1.1/
+- Public repository: https://github.com/country-max/parhelyx-connectors
+- Release: https://github.com/country-max/parhelyx-connectors/releases/tag/v0.1.1
+- Publishing commit: `d90d26ac539b72a0c338af65d9bc825d20a1c111`.
+- GitHub CI passed all four Linux/Windows and Python 3.10/3.12 combinations: https://github.com/country-max/parhelyx-connectors/actions/runs/50103351863
+- The publishing workflow passed tests, template checks, build and metadata validation, then uploaded via the limited Trusted Publisher: https://github.com/country-max/parhelyx-connectors/actions/runs/50103533679
+- Both public PyPI downloads match the reviewed GitHub release artifacts by SHA-256. PyPI records provenance for both. See PUBLICATION_0.1.1.json and distribution-sha256.txt.
+- Trusted Publisher: owner `country-max`, repository `parhelyx-connectors`, workflow `publish-pypi.yml`, environment `pypi`. GitHub allows only main and requires release approval. No persistent PyPI token was created or committed.
 
-## Confirmed
+## Connector checks
 
-- PyPI JSON API reports `parhelyx-mcp` 0.1.0, owner `parhelyx`, uploaded 2026-11-25. This release preparation uses 0.1.1.
-- API OpenAPI returned 200. Its deployed request/response fields agree with the connector's Markdown/links payloads. A scoped public-schema snapshot is saved alongside this report. This checks the advertised contract, not execution behavior or deployed source SHA.
-- Live unauthenticated API checks: no key -> 401; deliberately invalid key -> 401; registration page -> 200. No authenticated extraction was performed.
-- 27 MCP tests passed on Windows/Python 3.12.10/MCP SDK 1.30.0, including subprocess stdio initialization, discovery, both tools with mocked HTTP, unsuccessful API envelopes and MCP isError propagation. No crawler/provider requests are made by these tests.
-- The n8n JSON graph, private/inactive defaults, lack of embedded credential references, and actual JavaScript body expression passed local checks, including quote/newline handling.
-- Read-only n8n node-schema checks passed for trigger, model, memory and HTTP tool. The agent also passed after mapping the JSON connections to the validator's SDK subnodes representation. The initial parameter-only agent check correctly requested those subnodes; it is retained in the evidence JSON. These are configuration checks, not a workflow import or runtime chat.
-- Wheel/sdist built and passed `twine check`; archive contents were inspected and contain connector source, metadata/license and (sdist) tests/scripts only.
+27 tests cover HTTP request payloads/authentication, API failures, malformed success responses, redirects, HTTPS API-base validation, real stdio discovery and both tools. Successful page responses are HTTP fixtures; tests do not extract external pages. Failures propagate as MCP isError=true.
 
-## Installed-package acceptance
+The deployed OpenAPI returned 200 and advertises the fields used by the connector. A scoped public-schema snapshot is retained. Live unauthenticated checks returned 401 without a key, 401 with a deliberately invalid key and 200 for registration. This checks the advertised contract and auth rejection, not the deployed source SHA or successful extraction.
 
-- Public PyPI 0.1.0 installed into a fresh environment and completed real stdio initialization and discovery of both tools. No authenticated call was made.
-- Prepared 0.1.1 wheel installed into another fresh environment. Both subprocess protocol tests passed (2/2), including successful Markdown/links with mocked HTTP and isError=true on an unsuccessful API envelope. This environment installed the wheel, not an editable source checkout.
-- Local runtime environment: Windows, Python 3.12.10, MCP SDK 1.30.0. Remote CI has not run.
+The n8n export passed graph and expression checks (including quoting/newlines), and read-only node schema validation against the connected instance. Agent validation mapped JSON connections to validator subnodes. These checks do not constitute an import or runtime chat. The template is private, inactive and contains no credentials.
+
+The initial remote build exposed Twine 6 incompatibility with metadata 2.5. The dev dependency was corrected to Twine 7; all final CI jobs and publishing checks passed.
+
+## Post-publication installation
+
+Installed `parhelyx-mcp==0.1.1` by name from `https://pypi.org/simple` into a fresh environment using uv with caching disabled. The initial attempt reached an index before propagation; after the Simple API listed both 0.1.1 files, installation succeeded.
+
+The installed public package completed stdio initialization and exposed exactly `scrape_url` and `extract_links`. All 27 tests then passed against that installed package on Windows/Python 3.12.10, including both tools with mocked HTTP. This was an index installation, not an editable checkout or local wheel installation.
 
 ## Remaining acceptance
 
-No authorized API credential is injected into this process. Authenticated production calls and credit accounting were not run; no secret values were requested or loaded from the backend .env. A real-key test must verify successful Markdown and links, errors, revocation and observed credit use.
+Authenticated production extraction, revocation and credit accounting were not run because no authorized API key was injected. No backend .env was loaded. The public package is a local stdio connector; no remote MCP service was deployed.
 
-The n8n template still requires import and manual chat in a test instance with selected Parhelyx/OpenAI credentials. No workflow was created, activated or published in the connected n8n instance. Prompt adherence and successful summaries have not been verified by schema validation.
+The n8n template still requires import and manual chat with selected Parhelyx/OpenAI credentials. No workflow was created, activated or published in n8n, and no directory submission was made.
 
-GitHub Actions are prepared but have not run remotely. PyPI 0.1.1 has not been uploaded. A new public GitHub repository and directory submissions have not been created. Configure the final repository identity/URLs and PyPI Trusted Publisher before release.
+## Source provenance
 
-The prepared package raises ToolError for failures so protocol clients receive isError=true. New HTTPS-only API-base validation is a deliberate compatibility change for self-hosted HTTP users. The dependency floor is the tested MCP SDK 1.30.0; Python 3.10 and Linux are CI targets, not locally verified platforms.
-
-## Publication progress
-
-The public repository is now https://github.com/country-max/parhelyx-connectors.
-The first remote Ubuntu/Python 3.12 job passed all 27 tests and n8n checks, but Twine 6 rejected metadata version 2.5. The dev dependency was corrected to Twine 7 (the locally validated version). Final distributions include public repository URLs and pass local Twine 7 checks. PyPI 0.1.1 publication is waiting for account authentication; no upload has been attempted.
+Independent export from WEB-to-LLM/connectors, original HEAD `f8804a78779092f656e3b89b912b29c3eebf8af7`, with the existing uncommitted n8n safety improvements preserved. The backend checkout was not modified or published. The 0.1.1 release deliberately requires HTTPS custom API bases and MCP SDK >=1.30.0. Public 0.1.0 remains available on PyPI.

@@ -1,0 +1,29 @@
+{
+  "package": "parhelyx-mcp",
+  "version": "0.1.1",
+  "date": "2026-12-17",
+  "pypi_url": "https://pypi.org/project/parhelyx-mcp/0.1.1/",
+  "repository": "https://github.com/country-max/parhelyx-connectors",
+  "publishing_commit": "d90d26ac539b72a0c338af65d9bc825d20a1c111",
+  "ci_run": "https://github.com/country-max/parhelyx-connectors/actions/runs/50103351863",
+  "publishing_run": "https://github.com/country-max/parhelyx-connectors/actions/runs/50103533679",
+  "trusted_publisher": {
+    "owner": "country-max",
+    "repository": "parhelyx-connectors",
+    "workflow": "publish-pypi.yml",
+    "environment": "pypi"
+  },
+  "files": [
+    {
+      "filename": "parhelyx_mcp-0.1.1-py3-none-any.whl",
+      "sha256": "516a53a579db0ab1cb7ca338f9363612d4590048f41520e768531518a8b0979d",
+      "uploaded": "2026-12-17T16:47:59.770977Z"
+    },
+    {
+      "filename": "parhelyx_mcp-0.1.1.tar.gz",
+      "sha256": "4dded64af432242d3cf874b49fa6c6d1b8fa1eafbb2d8baa8d1dfd652bf9fa73",
+      "uploaded": "2026-12-17T16:48:00.736789Z"
+    }
+  ],
+  "verification": "Public downloads match reviewed remote release artifacts. Fresh no-cache installation from the PyPI Simple index succeeded; stdio discovery and all 27 tests passed against the installed package."
+}
