@@ -23,6 +23,9 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://parhelyx.com"
+Repository = "https://github.com/country-max/parhelyx-connectors"
+Issues = "https://github.com/country-max/parhelyx-connectors/issues"
+Documentation = "https://github.com/country-max/parhelyx-connectors/tree/main/mcp-server"
 
 [project.scripts]
 parhelyx-mcp = "parhelyx_mcp.server:main"
