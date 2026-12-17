@@ -9,6 +9,10 @@ Read public web pages as Markdown and extract links with the [Parhelyx API](http
 
 Each user supplies their own Parhelyx API key. Requests use the account's credits and limits. n8n model-provider usage is billed separately. These connectors do not provide a hosted MCP URL or a native n8n community node.
 
+## Official MCP Registry
+
+Registered as [`io.github.country-max/parhelyx`](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.country-max%2Fparhelyx/versions/latest), display name **Parhelyx**. The entry points to the local PyPI package and requires your own API key. Registry inclusion does not automatically list the connector in Claude or ChatGPT. See [Registry details](docs/REGISTRY.md).
+
 ## MCP quick start
 
 Python 3.10+ and uv are required. Get your API key from https://parhelyx.com/register.

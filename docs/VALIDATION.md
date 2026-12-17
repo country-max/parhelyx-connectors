@@ -1,6 +1,15 @@
 # Validation - 2026-12-17
 
-## Published release
+## Current release: 0.1.2 and official Registry
+
+- Published package: https://pypi.org/project/parhelyx-mcp/0.1.2/
+- Registry identity: `io.github.country-max/parhelyx`, active and latest at 0.1.2. Public latest and name-search API responses were both checked and the returned manifest matches server.json exactly.
+- Evidence: REGISTRY_ENTRY_0.1.2.json and PUBLICATION_0.1.2.json. The Registry workflow passed official CLI validation, verified the publisher archive through Sigstore and authenticated with short-lived GitHub OIDC.
+- CI passed all four Linux/Windows and Python 3.10/3.12 combinations for publishing commit `688b46d3be0b70600a40b96a0a8f918708bb17e8`.
+- The 0.1.2 wheel's server.py matches released 0.1.1 byte-for-byte after newline normalization. Only ownership metadata, version and installation documentation changed.
+- The Registry-advertised command `uvx parhelyx-mcp==0.1.2` installed from public PyPI and completed MCP stdio initialization. Both tools were discovered; a call with explicitly empty credentials returned an MCP error without an extraction. No inherited API key was used for this check.
+
+## Published release: 0.1.1 (historical evidence)
 
 - PyPI: https://pypi.org/project/parhelyx-mcp/0.1.1/
 - Public repository: https://github.com/country-max/parhelyx-connectors

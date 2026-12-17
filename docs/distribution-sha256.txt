@@ -1,2 +1,2 @@
-516a53a579db0ab1cb7ca338f9363612d4590048f41520e768531518a8b0979d  parhelyx_mcp-0.1.1-py3-none-any.whl
-4dded64af432242d3cf874b49fa6c6d1b8fa1eafbb2d8baa8d1dfd652bf9fa73  parhelyx_mcp-0.1.1.tar.gz
+da3cac109a260b434477d3a9512f714a3aeae307ab739a2942ec75632a347d99  parhelyx_mcp-0.1.2-py3-none-any.whl
+c05fc24c3b169fe87ba163046b8c81dd3361d4ab1aebdd1557861417e381fbc4  parhelyx_mcp-0.1.2.tar.gz

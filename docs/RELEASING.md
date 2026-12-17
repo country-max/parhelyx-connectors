@@ -2,7 +2,7 @@
 
 ## Current state
 
-PyPI hosts `parhelyx-mcp` 0.1.1, published 2026-12-17 through the limited GitHub Trusted Publisher. Release commit: `d90d26ac539b72a0c338af65d9bc825d20a1c111`. See PUBLICATION_0.1.1.json and distribution-sha256.txt. Do not republish an existing version; use a new version for future changes.
+PyPI hosts `parhelyx-mcp` 0.1.2, published 2026-12-17 through the limited GitHub Trusted Publisher. Release commit: `688b46d3be0b70600a40b96a0a8f918708bb17e8`. This metadata-only update adds the ownership marker required by the official MCP Registry. The Registry entry `io.github.country-max/parhelyx` is active/latest at 0.1.2. See PUBLICATION_0.1.2.json, REGISTRY_ENTRY_0.1.2.json and distribution-sha256.txt. The earlier 0.1.1 release remains available with its historical evidence. Do not republish an existing version.
 
 This directory is an independent, allowlisted export from WEB-to-LLM/connectors, not a copy of the backend repository/history. The source checkout was dirty; its existing n8n safety improvements were preserved. Do not push the backend repository to make these connectors public.
 
@@ -30,4 +30,4 @@ Import and execute manually in a test instance using your own credentials and a 
 
 ## Future distribution
 
-MCP Registry metadata, a hosted MCP with per-user OAuth, Claude/ChatGPT directory submissions, and a native verified n8n node are later phases. No remote endpoint or directory approval is claimed here.
+Official MCP Registry publication is complete; see REGISTRY.md. A hosted MCP with per-user OAuth, Claude/ChatGPT directory submissions, and a native verified n8n node are later phases. No remote endpoint or Claude/ChatGPT directory approval is claimed here.

@@ -1,5 +1,7 @@
 # Official MCP Registry
 
+Status: **active**, latest version **0.1.2**, published 2026-12-17. Verified through both the exact-version/latest API and public name search. Public record: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.country-max%2Fparhelyx/versions/latest
+
 Server identity: `io.github.country-max/parhelyx`. Display name: **Parhelyx**.
 
 This entry distributes the Python package `parhelyx-mcp` through PyPI, using uvx and local stdio. Each user supplies a secret PARHELYX_API_KEY; account credits and limits apply. The manifest contains no actual credentials or remote endpoint.

@@ -1,0 +1,21 @@
+{
+  "package": "parhelyx-mcp",
+  "version": "0.1.2",
+  "publishing_commit": "688b46d3be0b70600a40b96a0a8f918708bb17e8",
+  "pypi_url": "https://pypi.org/project/parhelyx-mcp/0.1.2/",
+  "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.country-max%2Fparhelyx/versions/latest",
+  "ci_run": "https://github.com/country-max/parhelyx-connectors/actions/runs/50112825951",
+  "pypi_run": "https://github.com/country-max/parhelyx-connectors/actions/runs/50112879404",
+  "registry_run": "https://github.com/country-max/parhelyx-connectors/actions/runs/50113443338",
+  "files": [
+    {
+      "filename": "parhelyx_mcp-0.1.2-py3-none-any.whl",
+      "sha256": "da3cac109a260b434477d3a9512f714a3aeae307ab739a2942ec75632a347d99"
+    },
+    {
+      "filename": "parhelyx_mcp-0.1.2.tar.gz",
+      "sha256": "c05fc24c3b169fe87ba163046b8c81dd3361d4ab1aebdd1557861417e381fbc4"
+    }
+  ],
+  "validation": "Official Registry latest and search endpoints return this manifest with active/isLatest=true. Package server.py matches released 0.1.1; ownership metadata/version only."
+}
