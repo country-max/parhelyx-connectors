@@ -9,19 +9,14 @@ Official [Model Context Protocol](https://modelcontextprotocol.io) server for th
 | `scrape_url(url, only_main_content=True, proxy_tier="datacenter")` | Returns the page as clean Markdown. |
 | `extract_links(url)` | Returns every link on the page so the agent can crawl. |
 
-## Release status
-
-0.1.0 is already on PyPI. This checkout prepares 0.1.1 and is not yet published.
-For the prepared version use `uvx --from ./mcp-server parhelyx-mcp` from the repository root, or install the built wheel. Published commands below currently resolve the public release until publication.
-
 ## Install & run
 
 ```bash
 # Zero-install (recommended)
-uvx parhelyx-mcp
+uvx parhelyx-mcp==0.1.1
 
 # or with pip
-pip install parhelyx-mcp
+pip install parhelyx-mcp==0.1.1
 parhelyx-mcp
 ```
 
@@ -43,7 +38,7 @@ The legacy names `WEB2LLM_API_KEY` and `WEB2LLM_API_URL` are still accepted as a
   "mcpServers": {
     "parhelyx": {
       "command": "uvx",
-      "args": ["parhelyx-mcp"],
+      "args": ["parhelyx-mcp==0.1.1"],
       "env": { "PARHELYX_API_KEY": "YOUR_API_KEY" }
     }
   }

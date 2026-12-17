@@ -11,19 +11,19 @@ Each user supplies their own Parhelyx API key. Requests use the account's credit
 
 ## MCP quick start
 
-Python 3.10+ and uv are required. The existing public release is 0.1.0; this checkout prepares 0.1.1. Until that update is published, test this checkout with:
+Python 3.10+ and uv are required. Get your API key from https://parhelyx.com/register.
 
 ```sh
-uvx --from ./mcp-server parhelyx-mcp
+uvx parhelyx-mcp==0.1.1
 ```
 
-Configure your stdio-compatible MCP client:
+Configure a local stdio-compatible MCP client:
 
 ```json
-{"mcpServers":{"parhelyx":{"command":"uvx","args":["--from","/absolute/path/to/parhelyx-connectors/mcp-server","parhelyx-mcp"],"env":{"PARHELYX_API_KEY":"YOUR_API_KEY"}}}}
+{"mcpServers":{"parhelyx":{"command":"uvx","args":["parhelyx-mcp==0.1.1"],"env":{"PARHELYX_API_KEY":"YOUR_API_KEY"}}}}
 ```
 
-After 0.1.1 is published, replace the args with `["parhelyx-mcp==0.1.1"]`. On Windows use an absolute path to uvx.exe if your client cannot find it. Never commit your client config with its real key.
+On Windows use an absolute path to uvx.exe if your client cannot find it. Never commit your client config with its real key. To run from this repository instead: `uvx --from ./mcp-server parhelyx-mcp`.
 
 ## Development
 

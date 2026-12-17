@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.1 - prepared, not published
+## 0.1.1
 
 - Reject unsuccessful API envelopes, malformed JSON, missing outputs and API redirects.
 - Require HTTPS API bases without embedded credentials, query strings or fragments.
