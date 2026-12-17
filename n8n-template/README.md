@@ -1,0 +1,23 @@
+# Summarize a user-provided URL with Parhelyx
+
+Import `parhelyx-ai-agent-workflow.json` using n8n's Import from File menu. This uses built-in HTTP Request Tool and LangChain nodes; no Parhelyx community package is required.
+
+1. Get your API key from https://parhelyx.com/register.
+2. On **Parhelyx Scrape**, create a **Header Auth** credential: Name `Authorization`, Value `Bearer YOUR_API_KEY`. Store it in n8n credentials, never in the JSON body or node URL.
+3. Select an OpenAI credential on **OpenAI Chat Model**. The template retains `gpt-4o-mini`; select another tool-calling model if unavailable to your account.
+4. Open manual chat and send `Summarize https://example.com`.
+5. Check that the response cites the URL and corresponds to the page. Test a revoked key: the workflow must report failure rather than fabricate a summary.
+
+The template is inactive and its chat is private by default. It neither schedules work nor crawls links. The HTTP tool makes a POST to `https://parhelyx.com/v1/scrape`, requests Markdown with the datacenter tier, disables HTTP retries and API redirects, and uses a 120-second timeout. The agent has at most two iterations, but model instructions are not a hard request-count or spending cap. Use account credit limits for budget control.
+
+Successful responses contain `success`, `data.markdown`, and `credits_used`. HTTP errors and `success: false` must be reported as failures. Model-provider charges are separate. Page content, chat messages and execution history may be processed or stored by your n8n instance and model provider; use public URLs and review those providers' retention settings.
+
+Validation status and remaining runtime checks are documented in [VALIDATION](../docs/VALIDATION.md). No guarantee of compatibility with every n8n version is made. Do not mark the template live-tested until an import and real chat have succeeded.
+
+## Directory submission draft
+
+Title: Summarize a public web page with Parhelyx and an AI agent
+
+Description: Give the chat a public URL. Parhelyx extracts its Markdown and the AI agent summarizes it with a source link. Requires a Parhelyx account/API key and an OpenAI credential. Configure both credentials after import; usage is billed by the respective providers. No community nodes required.
+
+Submit the sanitized JSON and setup guide through https://creators.n8n.io after runtime acceptance. Never include credentials, execution data or pinned page contents.

@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-17",
+  "scope": "Read-only node schema validation against connected n8n instance. Agent validation supplies subnodes mapped from the exported graph. Not a workflow import or runtime execution.",
+  "individual": {
+    "valid": false,
+    "results": [
+      {
+        "index": 0,
+        "name": "When chat message received",
+        "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+        "valid": true
+      },
+      {
+        "index": 1,
+        "name": "AI Agent",
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "valid": false,
+        "errors": [
+          {
+            "path": "subnodes",
+            "message": "Required field \"subnodes\" is missing. Expected object."
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "name": "OpenAI Chat Model",
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+        "valid": true
+      },
+      {
+        "index": 3,
+        "name": "Window Buffer Memory",
+        "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+        "valid": true
+      },
+      {
+        "index": 4,
+        "name": "Parhelyx Scrape",
+        "type": "n8n-nodes-base.httpRequestTool",
+        "valid": true
+      }
+    ]
+  },
+  "agentWithConnectedSubnodes": {
+    "valid": true,
+    "results": [
+      {
+        "index": 0,
+        "name": "AI Agent",
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "valid": true
+      }
+    ]
+  }
+}

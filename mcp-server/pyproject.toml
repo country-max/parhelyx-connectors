@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "parhelyx-mcp"
+version = "0.1.1"
+description = "Official MCP server for the Parhelyx scraping API: turn any URL into clean, LLM-ready Markdown."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["mcp", "model-context-protocol", "web-scraping", "llm", "markdown", "ai-agents"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "mcp>=1.30.0,<2",
+    "httpx>=0.27.0",
+]
+
+[project.urls]
+Homepage = "https://parhelyx.com"
+
+[project.scripts]
+parhelyx-mcp = "parhelyx_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/parhelyx_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/parhelyx_mcp", "README.md", "LICENSE", "pyproject.toml", "tests/", "scripts/"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "build>=1.2,<2", "twine>=6,<7"]

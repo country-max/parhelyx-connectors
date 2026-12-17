@@ -1,0 +1,372 @@
+{
+  "observed_date": "2026-12-17",
+  "source": "https://parhelyx.com/openapi.json",
+  "schemas": {
+    "ScrapeRequest": {
+      "properties": {
+        "url": {
+          "type": "string",
+          "title": "Url",
+          "description": "Public HTTP(S) URL to extract. Credentials and non-public destinations are rejected.",
+          "examples": [
+            "https://example.com"
+          ]
+        },
+        "formats": {
+          "items": {
+            "type": "string",
+            "enum": [
+              "markdown",
+              "html",
+              "links"
+            ]
+          },
+          "type": "array",
+          "title": "Formats",
+          "description": "Requested output formats. Empty lists use Markdown; duplicates are removed.",
+          "default": [
+            "markdown"
+          ],
+          "examples": [
+            [
+              "markdown",
+              "links"
+            ]
+          ]
+        },
+        "only_main_content": {
+          "type": "boolean",
+          "title": "Only Main Content",
+          "description": "Extract main content instead of the full document.",
+          "default": true
+        },
+        "render_mode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "browser",
+            "static",
+            "http"
+          ],
+          "title": "Render Mode",
+          "description": "Browser renders the page. Static uses Chromium without JavaScript or subresources. HTTP downloads the main document using a pooled HTTP client.",
+          "default": "browser"
+        },
+        "antibot": {
+          "type": "boolean",
+          "title": "Antibot",
+          "description": "Select auto unless a fixed render_mode was explicitly supplied.",
+          "default": false
+        },
+        "max_credits": {
+          "type": "integer",
+          "maximum": 25.0,
+          "minimum": 1.0,
+          "title": "Max Credits",
+          "description": "Maximum authorized engine cost across attempts.",
+          "default": 5
+        },
+        "headers": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object",
+              "maxProperties": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Headers",
+          "description": "HTTP mode only: an optional Accept-Language override. All other header names are rejected. At most 128 ASCII characters and eight language ranges.",
+          "examples": [
+            {
+              "Accept-Language": "es-ES,es;q=0.8"
+            }
+          ]
+        },
+        "cache_ttl": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 300.0,
+              "minimum": 1.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cache Ttl",
+          "description": "Maximum age of a cached result in seconds, up to the server TTL. Does not change how long shared results are stored. Ignored with bypass_cache."
+        },
+        "bypass_cache": {
+          "type": "boolean",
+          "title": "Bypass Cache",
+          "description": "Skip both cache reads and writes for this request. A successful extraction uses the usual credits.",
+          "default": false
+        },
+        "wait_for": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 5000.0,
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Wait For",
+          "description": "Extra wait after browser navigation in milliseconds (maximum 5000). Ignored in static and HTTP modes."
+        },
+        "proxy_tier": {
+          "type": "string",
+          "enum": [
+            "datacenter",
+            "residential"
+          ],
+          "title": "Proxy Tier",
+          "description": "Proxy tier. Customer-owned keys require Pro or Scale for Residential.",
+          "default": "datacenter"
+        },
+        "country_code": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2,
+              "minLength": 2,
+              "pattern": "^[A-Z]{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Country Code",
+          "description": "Two-letter uppercase country code. Requires a verified fixed residential egress for that country.",
+          "examples": [
+            "ES",
+            "FR"
+          ]
+        },
+        "session_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 16,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Session Id",
+          "description": "Opaque non-secret flow ID; requires country_code, HTTP mode, and an authorized HTTPS origin. Bound to the API key and origin for 10 minutes."
+        }
+      },
+      "type": "object",
+      "required": [
+        "url"
+      ],
+      "title": "ScrapeRequest"
+    },
+    "ScrapeResponse": {
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "title": "Success"
+        },
+        "data": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ScrapeData"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "credits_used": {
+          "type": "integer",
+          "title": "Credits Used",
+          "default": 0
+        },
+        "cached": {
+          "type": "boolean",
+          "title": "Cached",
+          "default": false
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error"
+        },
+        "error_code": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "browser_restarted",
+                "proxy_not_configured",
+                "proxy_connection_error",
+                "transport_exception",
+                "browser_pool_timeout",
+                "browser_unavailable",
+                "credit_budget_exceeded",
+                "waf_blocked",
+                "challenge_unsolved",
+                "invalid_url",
+                "navigation_no_response",
+                "engine_failure",
+                "http_pool_timeout",
+                "internal_error",
+                "proxy_unavailable",
+                "queue_full",
+                "queue_timeout",
+                "scrape_deadline",
+                "target_connection_limit",
+                "target_content_type",
+                "target_dns_error",
+                "target_empty_content",
+                "target_html_limit",
+                "target_http_error",
+                "target_navigation_error",
+                "target_no_response",
+                "target_proxy_error",
+                "target_request_limit",
+                "target_response_size_limit",
+                "target_timeout",
+                "target_transfer_limit",
+                "unclassified",
+                "unsupported_url",
+                "upstream_response_unverified"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error Code"
+        },
+        "error_stage": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "target",
+                "proxy",
+                "transport",
+                "capacity",
+                "policy",
+                "parsing",
+                "internal"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error Stage"
+        },
+        "target_status_code": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 599.0,
+              "minimum": 100.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Status Code"
+        },
+        "upstream_observed_status_code": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 599.0,
+              "minimum": 100.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Upstream Observed Status Code"
+        },
+        "target_retry_after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Retry After"
+        }
+      },
+      "type": "object",
+      "required": [
+        "success"
+      ],
+      "title": "ScrapeResponse"
+    },
+    "ScrapeData": {
+      "properties": {
+        "markdown": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Markdown"
+        },
+        "html": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Html"
+        },
+        "links": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Links"
+        },
+        "metadata": {
+          "$ref": "#/components/schemas/ScrapeMetadata"
+        }
+      },
+      "type": "object",
+      "required": [
+        "metadata"
+      ],
+      "title": "ScrapeData"
+    }
+  }
+}
