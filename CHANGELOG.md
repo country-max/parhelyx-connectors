@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Add the PyPI ownership marker and official MCP Registry manifest. No functional connector changes.
+- Add manually dispatched Registry publication through GitHub OIDC.
+
 ## 0.1.1
 
 - Reject unsuccessful API envelopes, malformed JSON, missing outputs and API redirects.

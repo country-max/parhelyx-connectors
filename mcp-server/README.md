@@ -1,5 +1,7 @@
 # parhelyx-mcp
 
+<!-- mcp-name: io.github.country-max/parhelyx -->
+
 Official [Model Context Protocol](https://modelcontextprotocol.io) server for the **Parhelyx** scraping API. It gives your AI agent the ability to read any web page as clean Markdown and to discover links to navigate a site.
 
 ## Tools
@@ -13,10 +15,10 @@ Official [Model Context Protocol](https://modelcontextprotocol.io) server for th
 
 ```bash
 # Zero-install (recommended)
-uvx parhelyx-mcp==0.1.1
+uvx parhelyx-mcp==0.1.2
 
 # or with pip
-pip install parhelyx-mcp==0.1.1
+pip install parhelyx-mcp==0.1.2
 parhelyx-mcp
 ```
 
@@ -38,7 +40,7 @@ The legacy names `WEB2LLM_API_KEY` and `WEB2LLM_API_URL` are still accepted as a
   "mcpServers": {
     "parhelyx": {
       "command": "uvx",
-      "args": ["parhelyx-mcp==0.1.1"],
+      "args": ["parhelyx-mcp==0.1.2"],
       "env": { "PARHELYX_API_KEY": "YOUR_API_KEY" }
     }
   }

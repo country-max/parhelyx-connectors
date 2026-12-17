@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "parhelyx-mcp"
-version = "0.1.1"
+version = "0.1.2"
 description = "Official MCP server for the Parhelyx scraping API: turn any URL into clean, LLM-ready Markdown."
 readme = "README.md"
 requires-python = ">=3.10"

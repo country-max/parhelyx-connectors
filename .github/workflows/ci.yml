@@ -20,5 +20,6 @@ jobs:
       - run: python -m pip install -e "./mcp-server[dev]"
       - run: python -m pytest mcp-server/tests -q
       - run: node scripts/check-template.mjs
+      - run: python scripts/check-registry.py
       - run: python -m build mcp-server --outdir dist
       - run: python -m twine check dist/*.whl dist/*.tar.gz

@@ -14,13 +14,13 @@ Each user supplies their own Parhelyx API key. Requests use the account's credit
 Python 3.10+ and uv are required. Get your API key from https://parhelyx.com/register.
 
 ```sh
-uvx parhelyx-mcp==0.1.1
+uvx parhelyx-mcp==0.1.2
 ```
 
 Configure a local stdio-compatible MCP client:
 
 ```json
-{"mcpServers":{"parhelyx":{"command":"uvx","args":["parhelyx-mcp==0.1.1"],"env":{"PARHELYX_API_KEY":"YOUR_API_KEY"}}}}
+{"mcpServers":{"parhelyx":{"command":"uvx","args":["parhelyx-mcp==0.1.2"],"env":{"PARHELYX_API_KEY":"YOUR_API_KEY"}}}}
 ```
 
 On Windows use an absolute path to uvx.exe if your client cannot find it. Never commit your client config with its real key. To run from this repository instead: `uvx --from ./mcp-server parhelyx-mcp`.
