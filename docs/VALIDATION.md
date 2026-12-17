@@ -29,3 +29,8 @@ The n8n template still requires import and manual chat in a test instance with s
 GitHub Actions are prepared but have not run remotely. PyPI 0.1.1 has not been uploaded. A new public GitHub repository and directory submissions have not been created. Configure the final repository identity/URLs and PyPI Trusted Publisher before release.
 
 The prepared package raises ToolError for failures so protocol clients receive isError=true. New HTTPS-only API-base validation is a deliberate compatibility change for self-hosted HTTP users. The dependency floor is the tested MCP SDK 1.30.0; Python 3.10 and Linux are CI targets, not locally verified platforms.
+
+## Publication progress
+
+The public repository is now https://github.com/country-max/parhelyx-connectors.
+The first remote Ubuntu/Python 3.12 job passed all 27 tests and n8n checks, but Twine 6 rejected metadata version 2.5. The dev dependency was corrected to Twine 7 (the locally validated version). Final distributions include public repository URLs and pass local Twine 7 checks. PyPI 0.1.1 publication is waiting for account authentication; no upload has been attempted.
