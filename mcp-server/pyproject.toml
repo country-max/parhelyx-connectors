@@ -37,4 +37,4 @@ packages = ["src/parhelyx_mcp"]
 include = ["src/parhelyx_mcp", "README.md", "LICENSE", "pyproject.toml", "tests/", "scripts/"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10", "build>=1.2,<2", "twine>=6,<7"]
+dev = ["pytest>=8,<10", "build>=1.2,<2", "twine>=7,<8"]

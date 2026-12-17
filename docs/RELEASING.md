@@ -8,7 +8,7 @@ This directory is an independent, allowlisted export from WEB-to-LLM/connectors,
 
 ## Public repository
 
-Proposed repository name: `parhelyx-connectors`. Choose the actual account/organization before creating it. All files here are intended for public distribution except ignored local environments and build outputs. Review `git ls-files` and the built archives before publication. Add the final repository, issues and documentation URLs to `mcp-server/pyproject.toml` once they exist.
+Public repository: https://github.com/country-max/parhelyx-connectors. All files here are intended for public distribution except ignored local environments and build outputs. Review `git ls-files` and the built archives before publication. Add the final repository, issues and documentation URLs to `mcp-server/pyproject.toml` once they exist.
 
 Create the remote only after reviewing the prepared files. Set origin to that new repository, push main, and enable CI. Do not reuse the private backend origin. A local Git repository is prepared; no remote is configured automatically.
 
