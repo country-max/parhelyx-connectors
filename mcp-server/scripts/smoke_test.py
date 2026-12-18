@@ -8,7 +8,7 @@ Usage (PowerShell):
 
 Without PARHELYX_API_KEY (or the legacy WEB2LLM_API_KEY) only the unauthenticated checks run. With a key, the
 script performs ONE ``scrape_url`` and ONE ``extract_links`` call through the MCP
-protocol over stdio (about 2 credits on the datacenter tier).
+protocol over stdio (cost depends on the assigned account settings).
 """
 
 from __future__ import annotations

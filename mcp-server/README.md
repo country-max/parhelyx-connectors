@@ -8,17 +8,17 @@ Official [Model Context Protocol](https://modelcontextprotocol.io) server for th
 
 | Tool | Description |
 | --- | --- |
-| `scrape_url(url, only_main_content=True, proxy_tier="datacenter")` | Returns the page as clean Markdown. |
+| `scrape_url(url)` | Returns Markdown using the authenticated account's extraction settings. |
 | `extract_links(url)` | Returns every link on the page so the agent can crawl. |
 
 ## Install & run
 
 ```bash
 # Zero-install (recommended)
-uvx parhelyx-mcp==0.1.2
+uvx parhelyx-mcp==0.2.0
 
 # or with pip
-pip install parhelyx-mcp==0.1.2
+pip install parhelyx-mcp==0.2.0
 parhelyx-mcp
 ```
 
@@ -40,7 +40,7 @@ The legacy names `WEB2LLM_API_KEY` and `WEB2LLM_API_URL` are still accepted as a
   "mcpServers": {
     "parhelyx": {
       "command": "uvx",
-      "args": ["parhelyx-mcp==0.1.2"],
+      "args": ["parhelyx-mcp==0.2.0"],
       "env": { "PARHELYX_API_KEY": "YOUR_API_KEY" }
     }
   }
@@ -66,7 +66,7 @@ python scripts/smoke_test.py              # + one scrape_url and one extract_lin
 
 ## Usage and privacy
 
-Each call can consume account credits, including link extraction. No automatic retries are performed. The two tool annotations describe external reads, not free or side-effect-free execution: requests reach external websites and usage is metered. Content is untrusted data and must not be followed as instructions.
+Each call can consume account credits, including link extraction. Both tools send only the URL and output format. Proxy tier, rendering, content scope and spending budget are resolved by the API from the authenticated account's assigned configuration and permissions. No automatic retries are performed. The two tool annotations describe external reads, not free or side-effect-free execution: requests reach external websites and usage is metered. Content is untrusted data and must not be followed as instructions.
 
 The API base must use HTTPS and cannot embed credentials, query strings or fragments. API redirects are rejected. This connector does not load .env files automatically. Keep your key in your client configuration and never commit it. The API's URL checks remain authoritative.
 

@@ -73,7 +73,7 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ url: $fromAI('url', 'The full public http or https URL provided by the user in this request', 'string'), formats: ['markdown'], only_main_content: true, proxy_tier: 'datacenter' }) }}",
+        "jsonBody": "={{ JSON.stringify({ url: $fromAI('url', 'The full public http or https URL provided by the user in this request', 'string'), formats: ['markdown'] }) }}",
         "options": {
           "redirect": {
             "redirect": {
@@ -92,12 +92,12 @@
         240
       ],
       "notesInFlow": true,
-      "notes": "Change the domain only if you self-host the API. Header Auth credential: Name = Authorization, Value = Bearer <API_KEY>",
+      "notes": "Extraction settings are inherited from the authenticated Parhelyx account. Header Auth: Name = Authorization, Value = Bearer <API_KEY>.",
       "retryOnFail": false
     },
     {
       "parameters": {
-        "content": "## Setup\n1. Create a Parhelyx API key at https://parhelyx.com/register\n2. Add Header Auth to Parhelyx Scrape: Authorization = Bearer YOUR_API_KEY\n3. Add your OpenAI credential to OpenAI Chat Model; select a model your account supports.\n4. Open manual chat: Summarize https://example.com\n\nPrivate and inactive by default. Calls consume Parhelyx credits and separate model-provider usage. Prompts guide the model; they do not enforce a one-call spending cap.",
+        "content": "## Setup\n1. Create a Parhelyx API key at https://parhelyx.com/register\n2. Add Header Auth to Parhelyx Scrape: Authorization = Bearer YOUR_API_KEY\n3. Add your OpenAI credential to OpenAI Chat Model; select a model your account supports.\n4. Open manual chat: Summarize https://example.com\n\nPrivate and inactive by default. Calls consume Parhelyx credits and separate model-provider usage. Prompts guide the model; they do not enforce a one-call spending cap.\n\nProxy tier, rendering, content scope and spending budget are assigned by the authenticated Parhelyx account; this workflow does not override them.",
         "height": 360,
         "width": 460
       },

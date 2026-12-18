@@ -2,6 +2,8 @@
 
 Read public web pages as Markdown and extract links with the [Parhelyx API](https://parhelyx.com).
 
+Working tree: **unreleased 0.2.0 candidate**, requiring the account-configuration backend update. The previously published package is 0.1.2. See [change and rollout status](docs/ACCOUNT_CONFIG_CHANGE.md) before using the upcoming installation commands below.
+
 | Connector | Setup |
 | --- | --- |
 | Python MCP server (local stdio) | [MCP guide](mcp-server/README.md) |
@@ -18,13 +20,13 @@ Registered as [`io.github.country-max/parhelyx`](https://registry.modelcontextpr
 Python 3.10+ and uv are required. Get your API key from https://parhelyx.com/register.
 
 ```sh
-uvx parhelyx-mcp==0.1.2
+uvx parhelyx-mcp==0.2.0
 ```
 
 Configure a local stdio-compatible MCP client:
 
 ```json
-{"mcpServers":{"parhelyx":{"command":"uvx","args":["parhelyx-mcp==0.1.2"],"env":{"PARHELYX_API_KEY":"YOUR_API_KEY"}}}}
+{"mcpServers":{"parhelyx":{"command":"uvx","args":["parhelyx-mcp==0.2.0"],"env":{"PARHELYX_API_KEY":"YOUR_API_KEY"}}}}
 ```
 
 On Windows use an absolute path to uvx.exe if your client cannot find it. Never commit your client config with its real key. To run from this repository instead: `uvx --from ./mcp-server parhelyx-mcp`.

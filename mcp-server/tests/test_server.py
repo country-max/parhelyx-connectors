@@ -49,7 +49,7 @@ def test_scrape_url_sends_expected_request_and_returns_markdown(monkeypatch):
         seen,
     )
 
-    out = run(server.scrape_url("https://example.com", only_main_content=False, proxy_tier="datacenter"))
+    out = run(server.scrape_url("https://example.com"))
 
     assert out == "# Hello"
     request = seen[0]
@@ -59,8 +59,6 @@ def test_scrape_url_sends_expected_request_and_returns_markdown(monkeypatch):
     assert json.loads(request.content) == {
         "url": "https://example.com",
         "formats": ["markdown"],
-        "only_main_content": False,
-        "proxy_tier": "datacenter",
     }
 
 

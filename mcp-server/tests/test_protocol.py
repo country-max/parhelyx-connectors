@@ -14,6 +14,7 @@ def test_stdio_discovery_and_missing_credentials():
                 await session.initialize()
                 tools = (await session.list_tools()).tools
                 assert {t.name for t in tools} == {"scrape_url", "extract_links"}
+                assert all(set(t.inputSchema["properties"]) == {"url"} for t in tools)
                 assert all(t.annotations.openWorldHint for t in tools)
                 result = await session.call_tool("scrape_url", {"url": "https://example.com"})
                 assert result.isError is True
@@ -30,6 +31,7 @@ original = httpx.AsyncClient
 def handler(request):
     assert request.headers['authorization'] == 'Bearer protocol-test-key'
     data = json.loads(request.content)
+    assert set(data) == {'url', 'formats'}, 'The connector must inherit account extraction settings'
     if data['url'].endswith('/fail'):
         return httpx.Response(200, json={'success': False, 'error': 'blocked'})
     if data['formats'] == ['links']:

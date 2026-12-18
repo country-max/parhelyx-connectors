@@ -135,9 +135,8 @@ def _http_error_message(response: httpx.Response) -> str:
         )
     if status == 403:
         return (
-            "Forbidden (403): your plan does not allow this request "
-            '(for example, proxy_tier="residential" requires a Pro or Scale plan). '
-            'Retry with proxy_tier="datacenter".' + suffix
+            "Forbidden (403): check the account's assigned extraction settings and plan permissions. "
+            "Ask the account administrator to resolve the restriction before retrying." + suffix
         )
     if status == 422:
         return "Invalid request (422): the URL or parameters were rejected." + suffix
@@ -164,8 +163,6 @@ def _find_key(data: Any, key: str) -> Any:
 @mcp.tool(annotations=ToolAnnotations(title="Read a web page", readOnlyHint=True, destructiveHint=False, idempotentHint=False, openWorldHint=True))
 async def scrape_url(
     url: str,
-    only_main_content: bool = True,
-    proxy_tier: str = "datacenter",
 ) -> str:
     """Scrape a web page and return its content as clean, LLM-ready Markdown.
 
@@ -174,18 +171,14 @@ async def scrape_url(
 
     Args:
         url: Full URL to scrape, including the scheme (e.g. https://example.com/page).
-        only_main_content: If true (default), strip navigation, footers, ads and
-            other boilerplate and keep only the main content.
-        proxy_tier: Proxy tier to use. Defaults to "datacenter". Only change it if
-            the site blocks the default tier and your plan supports another one.
+        Extraction settings are inherited from the authenticated Parhelyx account.
+        The model does not select a proxy tier, rendering mode or spending budget.
     """
     try:
         result = await _scrape(
             {
                 "url": url,
                 "formats": ["markdown"],
-                "only_main_content": only_main_content,
-                "proxy_tier": proxy_tier,
             }
         )
     except ParhelyxError as exc:

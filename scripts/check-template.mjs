@@ -22,7 +22,7 @@ for (const url of ['https://example.com', 'https://example.com/?q="x"&line=\n', 
   const body = JSON.parse(evaluate(() => url));
   assert.equal(body.url, url);
   assert.deepEqual(body.formats, ['markdown']);
-  assert.equal(body.proxy_tier, 'datacenter');
+  assert.deepEqual(Object.keys(body).sort(), ['formats', 'url']);
 }
 assert.equal(w.nodes.find(n => n.type.endsWith('.chatTrigger')).parameters.public, false);
 console.log('PASS: graph, credential-free export, private/inactive defaults, request expression and quote handling. Runtime import/chat remains separate.');
