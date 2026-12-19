@@ -2,7 +2,7 @@
 
 Read public web pages as Markdown and extract links with the [Parhelyx API](https://parhelyx.com).
 
-Working tree: **unreleased 0.2.0 candidate**, requiring the account-configuration backend update. The previously published package is 0.1.2. See [change and rollout status](docs/ACCOUNT_CONFIG_CHANGE.md) before using the upcoming installation commands below.
+**MCP 0.2.0 is published on PyPI.** The account-configuration backend is deployed. The revised n8n template is tested but has not been submitted to the n8n library. See [change and rollout status](docs/ACCOUNT_CONFIG_CHANGE.md).
 
 | Connector | Setup |
 | --- | --- |

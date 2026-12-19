@@ -1,0 +1,44 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "name": "io.github.country-max/parhelyx",
+    "description": "Read public web pages as Markdown and extract links with the Parhelyx API. API key required.",
+    "title": "Parhelyx",
+    "repository": {
+      "url": "https://github.com/country-max/parhelyx-connectors",
+      "source": "github"
+    },
+    "version": "0.2.0",
+    "websiteUrl": "https://github.com/country-max/parhelyx-connectors/tree/main/mcp-server",
+    "packages": [
+      {
+        "registryType": "pypi",
+        "registryBaseUrl": "https://pypi.org",
+        "identifier": "parhelyx-mcp",
+        "version": "0.2.0",
+        "runtimeHint": "uvx",
+        "transport": {
+          "type": "stdio"
+        },
+        "environmentVariables": [
+          {
+            "description": "Your Parhelyx API key from https://parhelyx.com/register. Requests use your account credits.",
+            "isRequired": true,
+            "format": "string",
+            "isSecret": true,
+            "name": "PARHELYX_API_KEY"
+          }
+        ]
+      }
+    ]
+  },
+  "_meta": {
+    "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-12-19T03:35:08.650195Z",
+      "publishedAt": "2026-12-19T03:35:08.650195Z",
+      "updatedAt": "2026-12-19T03:35:08.650195Z",
+      "isLatest": true
+    }
+  }
+}

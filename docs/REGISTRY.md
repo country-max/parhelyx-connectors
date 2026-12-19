@@ -1,12 +1,12 @@
 # Official MCP Registry
 
-Status: **active**, latest version **0.1.2**, published 2026-12-17. Verified through both the exact-version/latest API and public name search. Public record: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.country-max%2Fparhelyx/versions/latest
+Status: **active**, latest version **0.2.0**, published and verified 2026-12-19. Verified through both the exact-version/latest API and public name search. Public record: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.country-max%2Fparhelyx/versions/latest
 
 Server identity: `io.github.country-max/parhelyx`. Display name: **Parhelyx**.
 
 This entry distributes the Python package `parhelyx-mcp` through PyPI, using uvx and local stdio. Each user supplies a secret PARHELYX_API_KEY; account credits and limits apply. The manifest contains no actual credentials or remote endpoint.
 
-The 0.1.2 package is functionally identical to 0.1.1; it adds the README ownership marker required by the Registry and version metadata. Existing PyPI releases are immutable and remain available.
+The 0.2.0 package inherits extraction settings from the authenticated account: both tools send only URL and output format. The old scrape_url options for proxy tier and main-content scope were removed from the tool schema. The matching backend resolver is deployed. See ACCOUNT_CONFIG_CHANGE.md and PUBLICATION_0.2.0.json. Existing PyPI releases are immutable and remain available.
 
 ## Publishing
 

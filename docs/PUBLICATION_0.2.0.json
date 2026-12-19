@@ -1,0 +1,25 @@
+{
+  "package": "parhelyx-mcp",
+  "version": "0.2.0",
+  "publishing_commit": "2d160c8c2b97264978e96b7e708c79e4849aa4b9",
+  "pypi_url": "https://pypi.org/project/parhelyx-mcp/0.2.0/",
+  "pypi_run": "https://github.com/country-max/parhelyx-connectors/actions/runs/50437912868",
+  "ci_run": "https://github.com/country-max/parhelyx-connectors/actions/runs/50325675051",
+  "files": [
+    {
+      "filename": "parhelyx_mcp-0.2.0-py3-none-any.whl",
+      "sha256": "a3cc386d4c28866ae29c0609d875f0ef1f15ceff30399f4bec07b92f8e137d96"
+    },
+    {
+      "filename": "parhelyx_mcp-0.2.0.tar.gz",
+      "sha256": "6277afdb8c48efe888f52a8df94b2412f009a57179adf56cd2aef730c533d6f0"
+    }
+  ],
+  "validation": "Both public distributions verified against PyPI SHA-256 metadata; published wheel server.py matches reviewed source.",
+  "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.country-max%2Fparhelyx/versions/latest",
+  "registry_run": "https://github.com/country-max/parhelyx-connectors/actions/runs/50438362982",
+  "registry_status": "active",
+  "registry_is_latest": true,
+  "public_index_install_tests": "27 passed; isolated uv installation from public PyPI with cache disabled",
+  "backend_revision": "e809e6cdc9082381677c5a8423ad1a7d3f76b631"
+}

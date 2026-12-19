@@ -1,6 +1,20 @@
-# Validation - 2026-12-17
+# Validation - updated 2026-12-19
 
-## Current release: 0.1.2 and official Registry
+## Current release: 0.2.0 and deployed account configuration
+
+- PyPI 0.2.0 publication succeeded from commit `2d160c8c2b97264978e96b7e708c79e4849aa4b9`: https://github.com/country-max/parhelyx-connectors/actions/runs/50437912868
+- Connector CI succeeded on Linux/Windows and Python 3.10/3.12: https://github.com/country-max/parhelyx-connectors/actions/runs/50325675051
+- Public wheel and sdist match the SHA-256 digests advertised by PyPI. The wheel's server.py matches reviewed source. Evidence: PUBLICATION_0.2.0.json.
+- Installed `parhelyx-mcp==0.2.0` by name from the public index, with uv caching disabled and an isolated environment. All 27 MCP tests passed against that installed package, including real stdio discovery and URL-only tool schemas. HTTP responses in those tests are fixtures; no inherited API key was used for live MCP extraction.
+- The backend at https://www.parhelyx.com/health serves `e809e6cdc9082381677c5a8423ad1a7d3f76b631`, with browser ready. All ten public deployment smoke checks passed. Runtime logs confirm a consistent SQLite backup with integrity=ok before schema migration.
+- The revised n8n workflow was manually executed against production: URL/formats-only request, one successful extraction, Markdown result and summary with source citation, 1 credit used. Private draft remains inactive and unsubmitted.
+- Assigned-policy alternatives, plan downgrade, account isolation and cache separation were tested offline. Live customer account assignments were not changed for testing. The authenticated landing demo's account/credit behavior is covered offline; no live customer session demo extraction was claimed.
+- Official Registry workflow succeeded: https://github.com/country-max/parhelyx-connectors/actions/runs/50438362982 . Public latest and search endpoints confirm active/latest 0.2.0, with a manifest identical to server.json. Evidence: REGISTRY_ENTRY_0.2.0.json.
+- n8n library submission is still paused until web, MCP and prices are ready/approved. See ACCOUNT_CONFIG_CHANGE.md for rollout details.
+
+The sections below preserve the original release evidence and acceptance gaps as historical snapshots.
+
+## Historical release: 0.1.2 and official Registry
 
 - Published package: https://pypi.org/project/parhelyx-mcp/0.1.2/
 - Registry identity: `io.github.country-max/parhelyx`, active and latest at 0.1.2. Public latest and name-search API responses were both checked and the returned manifest matches server.json exactly.
@@ -36,7 +50,7 @@ Installed `parhelyx-mcp==0.1.1` by name from `https://pypi.org/simple` into a fr
 
 The installed public package completed stdio initialization and exposed exactly `scrape_url` and `extract_links`. All 27 tests then passed against that installed package on Windows/Python 3.12.10, including both tools with mocked HTTP. This was an index installation, not an editable checkout or local wheel installation.
 
-## Remaining acceptance
+## Acceptance outstanding at the original 2026-12-17 snapshot (historical)
 
 Authenticated production extraction, revocation and credit accounting were not run because no authorized API key was injected. No backend .env was loaded. The public package is a local stdio connector; no remote MCP service was deployed.
 

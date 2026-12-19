@@ -12,7 +12,7 @@ The template is inactive and its chat is private by default. It neither schedule
 
 Successful responses contain `success`, `data.markdown`, and `credits_used`. HTTP errors and `success: false` must be reported as failures. Model-provider charges are separate. Page content, chat messages and execution history may be processed or stored by your n8n instance and model provider; use public URLs and review those providers' retention settings.
 
-Validation status and remaining runtime checks are documented in [VALIDATION](../docs/VALIDATION.md). No guarantee of compatibility with every n8n version is made. Do not mark the template live-tested until an import and real chat have succeeded.
+The revised template was validated and its private acceptance draft completed a real authenticated chat after the account-configuration backend deployment. It returned Markdown and a summary with source citation, using 1 credit in that test. This does not guarantee compatibility with every n8n version or account policy. See [VALIDATION](../docs/VALIDATION.md). The official n8n library submission remains paused.
 
 ## Directory submission draft
 
